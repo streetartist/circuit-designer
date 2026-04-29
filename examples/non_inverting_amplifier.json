@@ -1,0 +1,50 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "non_inverting_amplifier"
+  },
+  "requirements": {
+    "intent": "Non-inverting op-amp amplifier with gain about 3.2"
+  },
+  "components": [
+    {"ref": "U1", "type": "opamp", "mpn": "TL072", "gain": "1e6"},
+    {"ref": "R1", "type": "resistor", "value": "10k", "role": "feedback lower resistor"},
+    {"ref": "R2", "type": "resistor", "value": "22k", "role": "feedback upper resistor"},
+    {"ref": "RL", "type": "resistor", "value": "10k", "role": "load"}
+  ],
+  "nets": [
+    {"name": "IN", "pins": ["U1.+"]},
+    {"name": "OUT", "pins": ["U1.out", "R2.1", "RL.1"]},
+    {"name": "INV", "pins": ["U1.-", "R1.1", "R2.2"]},
+    {"name": "GND", "pins": ["R1.2", "RL.2"]},
+    {"name": "VCC", "pins": ["U1.v+"]},
+    {"name": "VEE", "pins": ["U1.v-"]}
+  ],
+  "simulation": [
+    {"type": "op"}
+  ],
+  "schematic_intent": {
+    "topology": "opamp_non_inverting_amplifier",
+    "flow": "left_to_right",
+    "main_stage": {
+      "type": "non_inverting_opamp",
+      "opamp": "U1",
+      "plus_input": "IN",
+      "minus_input": "INV",
+      "output": "OUT"
+    },
+    "motifs": [
+      {"type": "input_source", "to": "IN", "target": "opamp.plus"},
+      {"type": "to_ground", "from": "INV", "ground": "GND", "component": "R1", "side": "below"},
+      {"type": "feedback_resistor", "from": "OUT", "to": "INV", "component": "R2", "route": "outer_bottom"},
+      {
+        "type": "output_load",
+        "from": "OUT",
+        "ground": "GND",
+        "load": "RL",
+        "place": "right_of_output"
+      }
+    ]
+  },
+  "outputs": ["svg", "spice"]
+}

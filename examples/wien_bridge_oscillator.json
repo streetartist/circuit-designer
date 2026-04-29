@@ -1,0 +1,93 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "wien_bridge_oscillator"
+  },
+  "requirements": {
+    "intent": "1 kHz sine wave oscillator using a Wien bridge and non-inverting op-amp gain stage",
+    "supply": {
+      "rails": [
+        {"name": "VCC", "voltage": 12},
+        {"name": "VEE", "voltage": -12},
+        {"name": "GND", "voltage": 0}
+      ]
+    },
+    "target": {
+      "frequency_hz": 1000,
+      "note": "R=15.9k and C=10nF gives approximately 1/(2*pi*R*C)=1001 Hz"
+    }
+  },
+  "components": [
+    {"ref": "U1", "type": "opamp", "mpn": "TL072", "symbol": "Amplifier_Operational:TL072", "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "gain": "1e6"},
+    {"ref": "R1", "type": "resistor", "value": "15.9k", "role": "Wien bridge series resistor"},
+    {"ref": "C1", "type": "capacitor", "value": "10n", "role": "Wien bridge series capacitor"},
+    {"ref": "R2", "type": "resistor", "value": "15.9k", "role": "Wien bridge shunt resistor"},
+    {"ref": "C2", "type": "capacitor", "value": "10n", "role": "Wien bridge shunt capacitor"},
+    {"ref": "R3", "type": "resistor", "value": "10k", "role": "inverting feedback lower resistor"},
+    {"ref": "R4", "type": "resistor", "value": "22k", "role": "inverting feedback upper resistor; gain is slightly above 3 for startup"},
+    {"ref": "D1", "type": "diode", "model": "D4148", "role": "amplitude stabilization clamp"},
+    {"ref": "D2", "type": "diode", "model": "D4148", "role": "amplitude stabilization clamp"},
+    {"ref": "RL", "type": "resistor", "value": "10k", "role": "load"}
+  ],
+  "nets": [
+    {"name": "OUT", "pins": ["U1.out", "R1.1", "R4.1", "D1.a", "D2.k", "RL.1"]},
+    {"name": "RC_SERIES", "pins": ["R1.2", "C1.1"]},
+    {"name": "WIEN_MID", "pins": ["C1.2", "R2.1", "C2.1", "U1.+"]},
+    {"name": "INV", "pins": ["U1.-", "R3.1", "R4.2", "D1.k", "D2.a"]},
+    {"name": "GND", "pins": ["R2.2", "C2.2", "R3.2", "RL.2"]},
+    {"name": "VCC", "pins": ["U1.v+"]},
+    {"name": "VEE", "pins": ["U1.v-"]}
+  ],
+  "models": [
+    ".model D4148 D(Is=2.52n Rs=0.568 N=1.906 Cjo=1p)"
+  ],
+  "simulation": [
+    {
+      "type": "transient",
+      "step": "10u",
+      "stop": "100m",
+      "checks": [
+        {"node": "OUT", "frequency_hz": 1000, "tolerance": 0.2}
+      ]
+    }
+  ],
+  "schematic_intent": {
+    "topology": "wien_bridge_oscillator",
+    "flow": "left_to_right",
+    "main_stage": {
+      "type": "non_inverting_opamp",
+      "opamp": "U1",
+      "plus_input": "WIEN_MID",
+      "minus_input": "INV",
+      "output": "OUT"
+    },
+    "motifs": [
+      {
+        "type": "wien_bridge",
+        "from": "OUT",
+        "to": "WIEN_MID",
+        "ground": "GND",
+        "series": ["R1", "C1"],
+        "shunt_parallel": ["R2", "C2"],
+        "place": "above_left_of_opamp"
+      },
+      {"type": "to_ground", "from": "INV", "ground": "GND", "component": "R3", "side": "left"},
+      {"type": "feedback_resistor", "from": "OUT", "to": "INV", "component": "R4", "route": "outer_bottom"},
+      {"type": "antiparallel_diode_clamp", "from": "OUT", "to": "INV", "diodes": ["D1", "D2"], "route": "outer_bottom"},
+      {
+        "type": "output_load",
+        "from": "OUT",
+        "ground": "GND",
+        "load": "RL",
+        "place": "right_of_output"
+      }
+    ],
+    "quality_rules": {
+      "allow_long_feedback_net_labels": true,
+      "max_wire_crossings": 0,
+      "ground_symbols_point_down": true,
+      "opamp_inputs_left_output_right": true
+    }
+  },
+  "outputs": ["svg", "spice", "kicad_schematic"]
+}

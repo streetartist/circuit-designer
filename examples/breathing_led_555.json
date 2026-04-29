@@ -1,0 +1,59 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "breathing_led_555"
+  },
+  "requirements": {
+    "intent": "Single-LED breathing light using a 555 astable, RC shaping network, and NPN current sink",
+    "supply": "5V DC",
+    "notes": [
+      "This example focuses on a readable schematic motif and reusable DSL pattern.",
+      "Component values are a common hobby starting point and may be tuned for the desired fade rate."
+    ]
+  },
+  "components": [
+    {"ref": "V1", "type": "vsource", "value": "5V"},
+    {"ref": "U1", "type": "ic", "mpn": "NE555"},
+    {"ref": "R1", "type": "resistor", "value": "100k", "role": "charge resistor"},
+    {"ref": "R2", "type": "resistor", "value": "100k", "role": "discharge resistor"},
+    {"ref": "C1", "type": "capacitor", "value": "10u", "role": "timing capacitor"},
+    {"ref": "C2", "type": "capacitor", "value": "47u", "role": "breathing envelope capacitor"},
+    {"ref": "C3", "type": "capacitor", "value": "10n", "role": "control pin bypass"},
+    {"ref": "R3", "type": "resistor", "value": "47k", "role": "base discharge resistor"},
+    {"ref": "Q1", "type": "transistor", "value": "2N3904", "role": "LED driver"},
+    {"ref": "R4", "type": "resistor", "value": "330", "role": "LED current limit"},
+    {"ref": "D1", "type": "diode", "value": "LED", "role": "indicator LED"}
+  ],
+  "nets": [
+    {"name": "VCC", "pins": ["V1.+", "U1.VCC", "U1.RST", "R1.1", "R4.1"]},
+    {"name": "GND", "pins": ["V1.-", "U1.GND", "C1.2", "C3.2", "R3.2", "Q1.E"]},
+    {"name": "TIMING", "pins": ["U1.TRIG", "U1.THR", "R1.2", "R2.2", "C1.1"]},
+    {"name": "DIS", "pins": ["U1.DIS", "R2.1"]},
+    {"name": "CTRL", "pins": ["U1.CTRL", "C3.1"]},
+    {"name": "PWM", "pins": ["U1.OUT", "C2.1"]},
+    {"name": "BASE", "pins": ["C2.2", "R3.1", "Q1.B"]},
+    {"name": "LED_LOW", "pins": ["Q1.C", "D1.2"]},
+    {"name": "LED_HIGH", "pins": ["R4.2", "D1.1"]}
+  ],
+  "schematic_intent": {
+    "topology": "breathing_led_555",
+    "flow": "left_to_right",
+    "motifs": [
+      {
+        "type": "breathing_led_555",
+        "vcc_source": "V1",
+        "timer": "U1",
+        "charge_resistor": "R1",
+        "discharge_resistor": "R2",
+        "timing_capacitor": "C1",
+        "control_capacitor": "C3",
+        "shape_capacitor": "C2",
+        "base_resistor": "R3",
+        "transistor": "Q1",
+        "led_resistor": "R4",
+        "led": "D1"
+      }
+    ]
+  },
+  "outputs": ["svg"]
+}

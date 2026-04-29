@@ -1,0 +1,6 @@
+# Add project-approved symbol aliases here.
+resistor: Device:R
+capacitor: Device:C
+inductor: Device:L
+ground: power:GND
+opamp_dual: Amplifier_Operational:TL072

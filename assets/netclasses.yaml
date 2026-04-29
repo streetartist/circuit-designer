@@ -1,0 +1,6 @@
+default:
+  clearance_mm: 0.2
+  trace_width_mm: 0.25
+power:
+  clearance_mm: 0.25
+  trace_width_mm: 0.6

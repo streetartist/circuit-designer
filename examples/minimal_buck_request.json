@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "minimal_buck_request"
+  },
+  "requirements": {
+    "intent": "Draw a simple asynchronous buck converter from 12 V to 5 V"
+  },
+  "components": [
+    {"ref": "VIN", "type": "vsource", "value": "12", "spice": "DC 12"}
+  ],
+  "nets": [
+    {"name": "GND", "pins": ["VIN.-"]}
+  ],
+  "schematic_intent": {
+    "topology": "buck_converter_async"
+  }
+}

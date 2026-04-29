@@ -1,0 +1,50 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "buck_converter_async"
+  },
+  "requirements": {
+    "intent": "Asynchronous buck converter example, 12 V input to about 5 V output at light load",
+    "note": "This is a topology drawing and rough starting point, not a compensated regulator design."
+  },
+  "components": [
+    {"ref": "VIN", "type": "vsource", "value": "12", "spice": "DC 12"},
+    {"ref": "SW1", "type": "switch", "role": "high-side PWM switch"},
+    {"ref": "D1", "type": "diode", "model": "DSS14", "role": "freewheel Schottky diode"},
+    {"ref": "L1", "type": "inductor", "value": "47u"},
+    {"ref": "C1", "type": "capacitor", "value": "100u"},
+    {"ref": "RL", "type": "resistor", "value": "10"}
+  ],
+  "nets": [
+    {"name": "VIN", "pins": ["VIN.+", "SW1.1"]},
+    {"name": "SW", "pins": ["SW1.2", "D1.k", "L1.1"]},
+    {"name": "VOUT", "pins": ["L1.2", "C1.1", "RL.1"]},
+    {"name": "GND", "pins": ["VIN.-", "D1.a", "C1.2", "RL.2"]}
+  ],
+  "models": [
+    ".model DSS14 D(Is=100n Rs=0.05 N=1.1 Cjo=120p)"
+  ],
+  "simulation": [
+    {"type": "transient", "step": "100n", "stop": "5m"}
+  ],
+  "schematic_intent": {
+    "topology": "buck_converter_async",
+    "flow": "left_to_right",
+    "motifs": [
+      {
+        "type": "buck_converter_async",
+        "vin_source": "VIN",
+        "switch": "SW1",
+        "diode": "D1",
+        "inductor": "L1",
+        "capacitor": "C1",
+        "load": "RL",
+        "input": "VIN",
+        "switch_node": "SW",
+        "output": "VOUT",
+        "ground": "GND"
+      }
+    ]
+  },
+  "outputs": ["svg", "spice"]
+}

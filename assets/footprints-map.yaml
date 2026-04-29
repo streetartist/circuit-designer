@@ -1,0 +1,4 @@
+# Add project-approved footprint aliases here.
+resistor_0603: Resistor_SMD:R_0603_1608Metric
+capacitor_0603: Capacitor_SMD:C_0603_1608Metric
+soic8: Package_SO:SOIC-8_3.9x4.9mm_P1.27mm

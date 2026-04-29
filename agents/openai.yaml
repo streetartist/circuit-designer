@@ -1,0 +1,3 @@
+display_name: Circuit Designer
+short_description: Design and verify circuit artifacts
+default_prompt: Design a circuit from requirements, validate the DSL, and generate the requested SVG, SPICE, KiCad, or PCB artifacts.

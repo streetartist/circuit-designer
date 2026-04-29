@@ -1,0 +1,33 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "schematic_autoroute_demo"
+  },
+  "components": [
+    {"ref": "V1", "type": "vsource", "value": "5V"},
+    {"ref": "R1", "type": "resistor", "value": "10k"},
+    {"ref": "C1", "type": "capacitor", "value": "100n"}
+  ],
+  "nets": [
+    {"name": "VIN", "pins": ["V1.+", "R1.1"]},
+    {"name": "MID", "pins": ["R1.2", "C1.1"]},
+    {"name": "GND", "pins": ["V1.-", "C1.2"]}
+  ],
+  "schematic": {
+    "auto_adjust_wires": true,
+    "canvas": {"width": 800, "height": 480},
+    "title": "Auto Route Demo",
+    "subtitle": "The horizontal wire initially passes through R1 and should be rerouted.",
+    "components": [
+      {"ref": "V1", "symbol": "vsource", "at": [120, 240]},
+      {"ref": "R1", "symbol": "resistor", "orient": "right", "at": [380, 240]},
+      {"ref": "C1", "symbol": "capacitor", "orient": "down", "at": [620, 240]}
+    ],
+    "wires": [
+      {"net": "VIN", "points": [[120, 240], [620, 240]]},
+      {"net": "GND", "points": [[620, 240], [620, 360]]}
+    ],
+    "grounds": [[620, 360]]
+  },
+  "outputs": ["svg"]
+}
